@@ -11,6 +11,16 @@
    "section": "Home Screen",
    "file": "packages/com.tian.doubletaplock-1.0.2.json",
    "sha256": "efbfcf3cb015ef0fca1d22bba73c308da5b355c251ac15803266b439ccc6de74"
+  },
+  {
+   "id": "com.tian.netfont",
+   "name": "NetFont 网速字体",
+   "version": "1.0.0",
+   "author": "田",
+   "description": "给内置 NetHUD 网速换字体：大小、粗细可调。需先打开内置 NetHUD。",
+   "section": "Status Bar",
+   "file": "packages/com.tian.netfont-1.0.0.json",
+   "sha256": "1abd7b375e6fa62eb639af42c6b3bdc0cff5f4df40306498076072584595a99f"
   }
  ]
 }

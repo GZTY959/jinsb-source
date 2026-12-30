@@ -1,1 +1,20 @@
-{"author":"田","description":"双击主屏幕空白处锁屏；点图标、小组件、Dock 或编辑模式下不会触发。","id":"com.tian.doubletaplock","name":"DoubleTapLock 双击锁屏","prefs":[{"default":false,"key":"debug","kind":"switch","title":"调试日志"},{"kind":"note","title":"在主屏幕空白处快速双击即可锁屏。开关在插件列表里，关掉后手势立即停用。"}],"section":"Home Screen","version":"1.0.0"}
+{
+ "author": "田",
+ "description": "双击主屏幕空白处锁屏；点图标、小组件、Dock 或编辑模式下不会触发。",
+ "id": "com.tian.doubletaplock",
+ "name": "DoubleTapLock 双击锁屏",
+ "prefs": [
+  {
+   "default": false,
+   "key": "debug",
+   "kind": "switch",
+   "title": "调试日志"
+  },
+  {
+   "kind": "note",
+   "title": "在主屏幕空白处快速双击即可锁屏。开关在插件列表里，关掉后手势立即停用。"
+  }
+ ],
+ "section": "Home Screen",
+ "version": "1.0.1"
+}

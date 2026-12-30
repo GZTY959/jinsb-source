@@ -5,9 +5,10 @@
 //     so the dock's and folders' icon lists are left alone). It does not cancel touches, so
 //     icon taps, scrolling and long-press keep working as stock.
 //   * The recognizer's target is a long-lived SpringBoard singleton and its action is
-//     "description", a method that exists on every NSObject and is almost never called on
-//     these objects. We hook that method: a call carrying a tap recognizer is our gesture,
-//     anything else is passed straight to the original implementation.
+//     "isEqual:", a one-argument NSObject method (the action must take the sender, so a
+//     zero-argument selector like "description" can never see the recognizer). We hook
+//     that method: a call carrying our named tap recognizer is our gesture, anything
+//     else is passed straight to the original implementation.
 //   * On a double tap we hit-test the tap point and only lock when it landed on blank
 //     space (not an icon, widget, folder, dock, page dots or any control), and not while
 //     the home screen is in editing (jiggle) mode.
@@ -96,6 +97,7 @@ function tapIsOnBlank(recognizer) {
   const listView = safe(recognizer, "view");
   if (!listView || className(listView) !== "SBIconListView") return false;
   const point = safe(recognizer, "locationInView:", listView);
+  log("DoubleTapLock: tap point", JSON.stringify(point));
   if (!point || point.length < 2) return false;
   let hit = safe(listView, "hitTest:withEvent:", [point[0], point[1]], null);
   if (!hit) return false;
@@ -104,13 +106,14 @@ function tapIsOnBlank(recognizer) {
   for (let depth = 0; hit && depth < 12; depth++) {
     const name = className(hit);
     if (name === "SBIconListView") return true;
-    if (BLOCKED.test(name)) { debugLog("DoubleTapLock: tap hit", name); return false; }
+    if (BLOCKED.test(name)) { log("DoubleTapLock: tap hit", name); return false; }
     hit = safe(hit, "superview");
   }
   return false;
 }
 
 function onDoubleTap(recognizer) {
+  log("DoubleTapLock: double tap received");
   if (!on) return;
   if (isEditing()) { debugLog("DoubleTapLock: editing mode, ignored"); return; }
   if (!tapIsOnBlank(recognizer)) return;
@@ -118,8 +121,8 @@ function onDoubleTap(recognizer) {
 }
 
 // ---------- gesture target ----------
-// Hook "description" on a singleton's class; only calls carrying our recognizer
-// are intercepted, everything else returns the original description untouched.
+// Hook "isEqual:" on a singleton's class; only calls carrying our recognizer
+// are intercepted, everything else returns the original result untouched.
 let target = null;
 for (const [classNameWanted, selectors] of [
   ["SBIconController", ["sharedInstance"]],
@@ -128,12 +131,13 @@ for (const [classNameWanted, selectors] of [
 ]) {
   const obj = singleton([classNameWanted], selectors);
   if (!obj) continue;
-  const hooked = hook(classNameWanted, "description", (self, orig, arg) => {
-    if (arg && /TapGestureRecognizer/.test(className(arg))) {
+  const hooked = hook(classNameWanted, "isEqual:", (self, orig, arg) => {
+    if (arg && /TapGestureRecognizer/.test(className(arg)) &&
+        safe(arg, "name") === "DoubleTapLock") {
       try { onDoubleTap(arg); } catch (e) { log("DoubleTapLock: gesture failed:", String(e)); }
-      return "";
+      return false;
     }
-    return orig();
+    return orig(arg);
   });
   if (hooked) { target = obj; log("DoubleTapLock: gesture target is", classNameWanted); break; }
 }
@@ -144,7 +148,7 @@ function attachTo(listView) {
   if (!target || className(listView) !== "SBIconListView") return;
   const existing = safe(listView, "gestureRecognizers") || [];
   for (const rec of existing) {
-    if (safe(rec, "action") === "description" && Number(safe(rec, "numberOfTapsRequired")) === 2) {
+    if (safe(rec, "name") === "DoubleTapLock") {
       safe(rec, "setEnabled:", on);
       return; // already attached
     }
@@ -153,12 +157,13 @@ function attachTo(listView) {
   if (!recognizerClass) return;
   let rec = null;
   try {
-    rec = recognizerClass.alloc().initWithTarget_action_(target, "description");
+    rec = recognizerClass.alloc().initWithTarget_action_(target, "isEqual:");
   } catch (e) {
     log("DoubleTapLock: could not create recognizer:", String(e));
     return;
   }
   if (!rec) return;
+  safe(rec, "setName:", "DoubleTapLock");
   safe(rec, "setNumberOfTapsRequired:", 2);
   safe(rec, "setNumberOfTouchesRequired:", 1);
   safe(rec, "setCancelsTouchesInView:", false);   // never steal icon taps / scrolling

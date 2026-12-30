@@ -15,12 +15,12 @@
   {
    "id": "com.tian.hideisland",
    "name": "HideIsland 隐藏灵动岛",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "田",
    "description": "灵动岛没内容时隐藏黑色药丸，有通知/音乐等内容时自动恢复。改编自 DynamicNotLand 的思路。",
    "section": "Status Bar",
-   "file": "packages/com.tian.hideisland-1.0.0.json",
-   "sha256": "58aff25589ec8d194c11dec4bf4c19809024be39070b60ef606e09e4ac217aa5"
+   "file": "packages/com.tian.hideisland-1.0.1.json",
+   "sha256": "175890d7d6d75457166641f120df51fe01d2fdabf68e76f46c9e6d9de8c69c60"
   }
  ]
 }

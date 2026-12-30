@@ -1,1 +1,14 @@
-{"author":"田","description":"灵动岛没内容时隐藏黑色药丸，有通知/音乐等内容时自动恢复。改编自 DynamicNotLand 的思路。","id":"com.tian.hideisland","name":"HideIsland 隐藏灵动岛","prefs":[{"kind":"note","title":"灵动岛空闲时隐藏，有内容时自动显示。开关在插件列表里。"}],"section":"Status Bar","version":"1.0.0"}
+{
+ "author": "田",
+ "description": "灵动岛没内容时隐藏黑色药丸，有通知/音乐等内容时自动恢复。改编自 DynamicNotLand 的思路。",
+ "id": "com.tian.hideisland",
+ "name": "HideIsland 隐藏灵动岛",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "灵动岛空闲时隐藏，有内容时自动显示。开关在插件列表里。"
+  }
+ ],
+ "section": "Status Bar",
+ "version": "1.0.1"
+}

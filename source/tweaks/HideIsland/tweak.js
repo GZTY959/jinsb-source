@@ -13,7 +13,7 @@ function safe(obj, sel, ...args) {
   try { return obj.call(sel, ...args); } catch (e) { log("HideIsland:", sel, "failed:", String(e)); return null; }
 }
 
-const PILL_VIEWS = ["_SBGainMapView", "_SBSystemApertureGainMapView", "_SBSystemApertureMagiciansCurtainView"];
+const PILL_VIEWS = ["SBSystemApertureContainerView", "_SBGainMapView", "_SBSystemApertureGainMapView", "_SBSystemApertureMagiciansCurtainView"];
 
 function applyVisibility() {
   const hide = on && !islandInUse;
@@ -22,6 +22,7 @@ function applyVisibility() {
     try { found = views(name) || []; } catch (e) { continue; }
     for (const v of found) {
       safe(v, "setAlpha:", hide ? 0 : 1);
+      safe(v, "setHidden:", hide);
       const layer = safe(v, "layer");
       if (layer) safe(layer, "setOpacity:", hide ? 0 : 1);
     }

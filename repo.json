@@ -11,16 +11,6 @@
    "section": "Home Screen",
    "file": "packages/com.tian.doubletaplock-1.0.2.json",
    "sha256": "efbfcf3cb015ef0fca1d22bba73c308da5b355c251ac15803266b439ccc6de74"
-  },
-  {
-   "id": "com.tian.clearcc",
-   "name": "ClearCC 控制中心去模糊",
-   "version": "1.0.2",
-   "author": "田",
-   "description": "去除控制中心的模糊背景，透出壁纸。关掉插件即恢复原样。",
-   "section": "Control Center",
-   "file": "packages/com.tian.clearcc-1.0.2.json",
-   "sha256": "62fbbcd066d5eb73a4ecfa6e79c3a5bf0a56981ddba35ec77986885cecba7d05"
   }
  ]
 }

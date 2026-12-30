@@ -15,12 +15,12 @@
   {
    "id": "com.tian.netfont",
    "name": "NetFont 网速字体",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "田",
    "description": "给内置 NetHUD 网速换字体：大小、粗细可调。需先打开内置 NetHUD。",
    "section": "Status Bar",
-   "file": "packages/com.tian.netfont-1.0.0.json",
-   "sha256": "1abd7b375e6fa62eb639af42c6b3bdc0cff5f4df40306498076072584595a99f"
+   "file": "packages/com.tian.netfont-1.0.1.json",
+   "sha256": "b95c103671cb3b744b25c4198749f4fdad4aaa174a93289a149d7058fa45ae8b"
   }
  ]
 }

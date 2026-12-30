@@ -34,6 +34,21 @@ function apply() {
   }
 }
 
+// NetHUD reapplies its own 9pt font on every update, so intercept setFont:
+// on its label and substitute the chosen font instead.
+hook("UILabel", "setFont:", (self, orig, font) => {
+  try {
+    const text = safe(self, "text");
+    if (on && text && /↑/.test(String(text)) && /↓/.test(String(text))) {
+      const size = Number(pref("fontSize")) || 11;
+      const weight = WEIGHTS[pref("fontWeight")] ?? 0.4;
+      const custom = safe(cls("UIFont"), "systemFontOfSize:weight:", size, weight);
+      if (custom) return orig(custom);
+    }
+  } catch (e) {}
+  return orig(font);
+});
+
 apply();
 after(1, apply);
 every(2, apply);

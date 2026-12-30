@@ -1,1 +1,37 @@
-{"author":"田","description":"给内置 NetHUD 网速换字体：大小、粗细可调。需先打开内置 NetHUD。","id":"com.tian.netfont","name":"NetFont 网速字体","prefs":[{"kind":"note","title":"先打开内置 NetHUD，再在这里调字体大小和粗细，改完立即生效。"},{"default":11,"key":"fontSize","kind":"slider","max":16,"min":8,"step":0.5,"title":"字体大小"},{"default":"粗","key":"fontWeight","kind":"choice","options":["细","常规","中等","半粗","粗","特粗"],"title":"字体粗细"}],"section":"Status Bar","version":"1.0.0"}
+{
+ "author": "田",
+ "description": "给内置 NetHUD 网速换字体：大小、粗细可调。需先打开内置 NetHUD。",
+ "id": "com.tian.netfont",
+ "name": "NetFont 网速字体",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "先打开内置 NetHUD，再在这里调字体大小和粗细，改完立即生效。"
+  },
+  {
+   "default": 11,
+   "key": "fontSize",
+   "kind": "slider",
+   "max": 16,
+   "min": 8,
+   "step": 0.5,
+   "title": "字体大小"
+  },
+  {
+   "default": "粗",
+   "key": "fontWeight",
+   "kind": "choice",
+   "options": [
+    "细",
+    "常规",
+    "中等",
+    "半粗",
+    "粗",
+    "特粗"
+   ],
+   "title": "字体粗细"
+  }
+ ],
+ "section": "Status Bar",
+ "version": "1.0.1"
+}

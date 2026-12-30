@@ -1,0 +1,15 @@
+{
+ "author": "田",
+ "description": "灵动岛没内容时隐藏黑色药丸，有通知/音乐等内容时自动恢复。改编自 DynamicNotLand 的思路。",
+ "id": "com.tian.hideisland",
+ "name": "HideIsland 隐藏灵动岛",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "灵动岛空闲时隐藏，有内容时自动显示。开关在插件列表里。"
+  }
+ ],
+ "script": "// HideIsland - hide the Dynamic Island pill when it has no content.\n// Adapted from DynamicNotLand's idea for jinsb script tweaks:\n// hook SBSystemApertureController's content callback; when the island is\n// empty, fade out the gain-map views that draw the black pill and hide the\n// magician's curtain; restore them as soon as content appears.\nlet on = true;\nlet islandInUse = false; // assume idle until the controller says otherwise\n\nfunction className(obj) { try { return obj ? String(obj.class()) : \"\"; } catch (e) { return \"\"; } }\nfunction responds(obj, sel) { try { return !!obj && !!obj.call(\"respondsToSelector:\", sel); } catch (e) { return false; } }\nfunction safe(obj, sel, ...args) {\n  if (!responds(obj, sel)) return null;\n  try { return obj.call(sel, ...args); } catch (e) { log(\"HideIsland:\", sel, \"failed:\", String(e)); return null; }\n}\n\nconst PILL_VIEWS = [\"SBSystemApertureContainerView\", \"_SBGainMapView\", \"_SBSystemApertureGainMapView\", \"_SBSystemApertureMagiciansCurtainView\"];\n\nfunction applyVisibility() {\n  const hide = on && !islandInUse;\n  for (const name of PILL_VIEWS) {\n    let found = [];\n    try { found = views(name) || []; } catch (e) { continue; }\n    for (const v of found) {\n      safe(v, \"setAlpha:\", hide ? 0 : 1);\n      safe(v, \"setHidden:\", hide);\n      // Shrink to nothing as well: alpha/hidden alone get redrawn by the system.\n      try { v.call(\"setTransform:\", hide ? [0.01, 0, 0, 0.01, 0, -200] : [1, 0, 0, 1, 0, 0]); } catch (e) {}\n      const layer = safe(v, \"layer\");\n      if (layer) safe(layer, \"setOpacity:\", hide ? 0 : 1);\n    }\n    if (found.length) log(\"HideIsland:\", name, found.length, hide ? \"hidden\" : \"shown\");\n  }\n}\n\nconst hooked = hook(\"SBSystemApertureController\",\n  \"systemApertureViewController:containsAnyContent:\",\n  (self, orig, vc, contains) => {\n    const result = orig(vc, contains);\n    islandInUse = !!contains;\n    log(\"HideIsland: island in use =\", islandInUse);\n    try { applyVisibility(); } catch (e) { log(\"HideIsland: apply failed:\", String(e)); }\n    return result;\n  });\nlog(\"HideIsland: hook\", hooked ? \"installed\" : \"FAILED - class/method not found\");\n\napplyVisibility();\nevery(3, applyVisibility); // catch views created after load / state drift\nonSwitch(state => { on = state; applyVisibility(); log(\"HideIsland: switched\", on ? \"on\" : \"off\"); });\nlog(\"HideIsland: loaded on\", device.model, \"iOS\", device.system);\n",
+ "section": "Status Bar",
+ "version": "1.0.3"
+}

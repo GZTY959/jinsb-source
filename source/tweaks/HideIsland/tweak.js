@@ -23,6 +23,8 @@ function applyVisibility() {
     for (const v of found) {
       safe(v, "setAlpha:", hide ? 0 : 1);
       safe(v, "setHidden:", hide);
+      // Shrink to nothing as well: alpha/hidden alone get redrawn by the system.
+      try { v.call("setTransform:", hide ? [0.01, 0, 0, 0.01, 0, -200] : [1, 0, 0, 1, 0, 0]); } catch (e) {}
       const layer = safe(v, "layer");
       if (layer) safe(layer, "setOpacity:", hide ? 0 : 1);
     }

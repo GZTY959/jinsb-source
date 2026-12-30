@@ -20,8 +20,10 @@ function apply() {
     const text = safe(label, "text");
     if (!text || !/↑/.test(String(text)) || !/↓/.test(String(text))) continue;
     const font = on
-      ? safe(cls("UIFont"), "systemFontOfSize:weight:", size, weight)
+      ? (weight >= 0.3 ? safe(cls("UIFont"), "boldSystemFontOfSize:", size)
+                        : safe(cls("UIFont"), "systemFontOfSize:weight:", size, weight))
       : safe(cls("UIFont"), "systemFontOfSize:", 9);
+    log("NetFont: font object", font ? "ok" : "NULL");
     if (font) safe(label, "setFont:", font);
     safe(label, "sizeToFit");
     // Keep it centered at the top after resizing.
@@ -42,11 +44,26 @@ hook("UILabel", "setFont:", (self, orig, font) => {
     if (on && text && /↑/.test(String(text)) && /↓/.test(String(text))) {
       const size = Number(pref("fontSize")) || 11;
       const weight = WEIGHTS[pref("fontWeight")] ?? 0.4;
-      const custom = safe(cls("UIFont"), "systemFontOfSize:weight:", size, weight);
+      const custom = weight >= 0.3 ? safe(cls("UIFont"), "boldSystemFontOfSize:", size)
+                                   : safe(cls("UIFont"), "systemFontOfSize:weight:", size, weight);
       if (custom) return orig(custom);
     }
   } catch (e) {}
   return orig(font);
+});
+
+hook("UILabel", "setText:", (self, orig, text) => {
+  const r = orig(text);
+  try {
+    if (on && text && /↑/.test(String(text)) && /↓/.test(String(text))) {
+      const size = Number(pref("fontSize")) || 11;
+      const weight = WEIGHTS[pref("fontWeight")] ?? 0.4;
+      const custom = weight >= 0.3 ? safe(cls("UIFont"), "boldSystemFontOfSize:", size)
+                                   : safe(cls("UIFont"), "systemFontOfSize:weight:", size, weight);
+      if (custom) safe(self, "setFont:", custom);
+    }
+  } catch (e) {}
+  return r;
 });
 
 apply();

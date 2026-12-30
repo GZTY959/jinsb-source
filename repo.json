@@ -1,0 +1,16 @@
+{
+ "name": "田的插件源",
+ "description": "给 jinsb 用的 SpringBoard 插件：双击主屏幕空白处锁屏。",
+ "packages": [
+  {
+   "id": "com.tian.doubletaplock",
+   "name": "DoubleTapLock 双击锁屏",
+   "version": "1.0.0",
+   "author": "田",
+   "description": "双击主屏幕空白处锁屏；点图标、小组件、Dock 或编辑模式下不会触发。",
+   "section": "Home Screen",
+   "file": "packages/com.tian.doubletaplock-1.0.0.json",
+   "sha256": "d76976d988d218839d8eb36ef2903d2cad4144120c23174eba815047ca2741d0"
+  }
+ ]
+}

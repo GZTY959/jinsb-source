@@ -4,7 +4,7 @@
 // empty, fade out the gain-map views that draw the black pill and hide the
 // magician's curtain; restore them as soon as content appears.
 let on = true;
-let islandInUse = true;
+let islandInUse = false; // assume idle until the controller says otherwise
 
 function className(obj) { try { return obj ? String(obj.class()) : ""; } catch (e) { return ""; } }
 function responds(obj, sel) { try { return !!obj && !!obj.call("respondsToSelector:", sel); } catch (e) { return false; } }

@@ -1,0 +1,1 @@
+{"author":"田","description":"去除控制中心的模糊背景，透出壁纸。关掉插件即恢复原样。","id":"com.tian.clearcc","name":"ClearCC 控制中心去模糊","prefs":[{"kind":"note","title":"打开控制中心即可看到效果。开关在插件列表里，关掉后恢复模糊背景。"}],"section":"Control Center","version":"1.0.0"}

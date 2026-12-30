@@ -13,14 +13,14 @@
    "sha256": "efbfcf3cb015ef0fca1d22bba73c308da5b355c251ac15803266b439ccc6de74"
   },
   {
-   "id": "com.tian.hideisland",
-   "name": "HideIsland 隐藏灵动岛",
-   "version": "1.0.3",
+   "id": "com.tian.clearcc",
+   "name": "ClearCC 控制中心去模糊",
+   "version": "1.0.0",
    "author": "田",
-   "description": "灵动岛没内容时隐藏黑色药丸，有通知/音乐等内容时自动恢复。改编自 DynamicNotLand 的思路。",
-   "section": "Status Bar",
-   "file": "packages/com.tian.hideisland-1.0.3.json",
-   "sha256": "547a0e9d20445504180c7e1ce102a32f8704d3165bf856df961a52d31aeb7804"
+   "description": "去除控制中心的模糊背景，透出壁纸。关掉插件即恢复原样。",
+   "section": "Control Center",
+   "file": "packages/com.tian.clearcc-1.0.0.json",
+   "sha256": "48ce41dec6494cb5dc45d3c1332fbeade1f7aa3615b2fcfe7f00fcc8ee19493d"
   }
  ]
 }

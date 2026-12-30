@@ -5,12 +5,12 @@
   {
    "id": "com.tian.doubletaplock",
    "name": "DoubleTapLock 双击锁屏",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "author": "田",
-   "description": "双击主屏幕空白处锁屏；点图标、小组件、Dock 或编辑模式下不会触发。",
+   "description": "双击主屏幕空白处或通知中心空白处锁屏；点图标、小组件、Dock、通知或编辑模式下不会触发。",
    "section": "Home Screen",
-   "file": "packages/com.tian.doubletaplock-1.0.1.json",
-   "sha256": "7598aa4fce8be4d2d7534b5c7d54ae6d1b820b97d9ad2be01408d3092dfef553"
+   "file": "packages/com.tian.doubletaplock-1.0.2.json",
+   "sha256": "efbfcf3cb015ef0fca1d22bba73c308da5b355c251ac15803266b439ccc6de74"
   }
  ]
 }

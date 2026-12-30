@@ -83,7 +83,7 @@ function lockDevice() {
 }
 
 // ---------- blank-area check ----------
-const BLOCKED = /Icon|Widget|Dock|Folder|PageControl|Search|Control|Button|Badge|Label|Shortcut|Stack|Today|Library/i;
+const BLOCKED = /Icon|Widget|Dock|Folder|PageControl|Search|Control|Button|Badge|Label|Shortcut|Stack|Today|Library|Cell|Notification.*Content|TextField|Slider|Switch/i;
 
 function isEditing() {
   const controller = singleton(["SBIconController"], ["sharedInstance"]);
@@ -95,7 +95,7 @@ function isEditing() {
 
 function tapIsOnBlank(recognizer) {
   const listView = safe(recognizer, "view");
-  if (!listView || className(listView) !== "SBIconListView") return false;
+  if (!listView) return false;
   const point = safe(recognizer, "locationInView:", listView);
   log("DoubleTapLock: tap point", JSON.stringify(point));
   if (!point || point.length < 2) return false;
@@ -105,7 +105,7 @@ function tapIsOnBlank(recognizer) {
   // chain means the tap was not on blank space.
   for (let depth = 0; hit && depth < 12; depth++) {
     const name = className(hit);
-    if (name === "SBIconListView") return true;
+    if (hit === listView || name === className(listView)) return true;
     if (BLOCKED.test(name)) { log("DoubleTapLock: tap hit", name); return false; }
     hit = safe(hit, "superview");
   }
@@ -144,8 +144,10 @@ for (const [classNameWanted, selectors] of [
 if (!target) log("DoubleTapLock: no gesture target available; tweak inactive");
 
 // ---------- attach recognizers ----------
-function attachTo(listView) {
-  if (!target || className(listView) !== "SBIconListView") return;
+function attachTo(listView, surface) {
+  if (!target || !listView) return;
+  // Exact class only for icon lists, so dock/folder lists stay untouched.
+  if (surface === "SBIconListView" && className(listView) !== "SBIconListView") return;
   const existing = safe(listView, "gestureRecognizers") || [];
   for (const rec of existing) {
     if (safe(rec, "name") === "DoubleTapLock") {
@@ -174,10 +176,23 @@ function attachTo(listView) {
   debugLog("DoubleTapLock: recognizer attached");
 }
 
+// Home-screen icon pages plus lock-screen / Notification Center surfaces
+// (class names vary by iOS version; unknown ones simply match nothing).
+const SURFACES = [
+  "SBIconListView",
+  "SBDashBoardView", "CSCoverSheetView", "SBLockScreenView",
+  "CSMainPageView", "SBDashBoardMainPageView",
+  "SBNotificationCenterView", "NCNotificationListView",
+  "CSNotificationListView", "SBDashBoardNotificationListView",
+];
 function attachAll() {
   if (!target) return;
-  for (const listView of views("SBIconListView")) {
-    try { attachTo(listView); } catch (e) { log("DoubleTapLock: attach failed:", String(e)); }
+  for (const surface of SURFACES) {
+    let found = [];
+    try { found = views(surface) || []; } catch (e) { continue; }
+    for (const listView of found) {
+      try { attachTo(listView, surface); } catch (e) { log("DoubleTapLock: attach failed:", String(e)); }
+    }
   }
 }
 

@@ -30,8 +30,23 @@
     "特粗"
    ],
    "title": "字体粗细"
+  },
+  {
+   "default": "跟随状态栏",
+   "key": "fontColor",
+   "kind": "choice",
+   "options": [
+    "跟随状态栏",
+    "白色",
+    "黑色",
+    "黄色",
+    "青色",
+    "绿色",
+    "橙色"
+   ],
+   "title": "字体颜色"
   }
  ],
  "section": "Status Bar",
- "version": "1.0.2"
+ "version": "1.1.0"
 }

@@ -36,7 +36,7 @@ function apply() {
       const h = b && b[1] ? Number(b[1][1]) : 0;
       if (w < 300 || h < 500) continue;
       // Keep some alpha so the dark dimming layer remains, just much clearer.
-      safe(v, "setAlpha:", on ? 0.35 : 1);
+      safe(v, "setAlpha:", on ? 0.7 : 1);
       touched++;
     }
   }

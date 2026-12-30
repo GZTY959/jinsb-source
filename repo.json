@@ -15,12 +15,12 @@
   {
    "id": "com.tian.clearcc",
    "name": "ClearCC 控制中心去模糊",
-   "version": "1.0.1",
+   "version": "1.0.2",
    "author": "田",
    "description": "去除控制中心的模糊背景，透出壁纸。关掉插件即恢复原样。",
    "section": "Control Center",
-   "file": "packages/com.tian.clearcc-1.0.1.json",
-   "sha256": "7fd417c5f7adfe5f177ca0eacb69400b938dc52deed3e41e1eb45c2cabfd6ecb"
+   "file": "packages/com.tian.clearcc-1.0.2.json",
+   "sha256": "62fbbcd066d5eb73a4ecfa6e79c3a5bf0a56981ddba35ec77986885cecba7d05"
   }
  ]
 }

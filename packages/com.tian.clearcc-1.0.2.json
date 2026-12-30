@@ -1,0 +1,15 @@
+{
+ "author": "田",
+ "description": "去除控制中心的模糊背景，透出壁纸。关掉插件即恢复原样。",
+ "id": "com.tian.clearcc",
+ "name": "ClearCC 控制中心去模糊",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "打开控制中心即可看到效果。开关在插件列表里，关掉后恢复模糊背景。"
+  }
+ ],
+ "script": "// ClearCC - remove the Control Center blurred background.\n// Finds material/backdrop views that live inside Control Center view\n// hierarchies and makes them transparent. Alpha only, fully reversible:\n// turning the plugin off restores the stock blur.\nlet on = true;\n\nfunction className(obj) { try { return obj ? String(obj.class()) : \"\"; } catch (e) { return \"\"; } }\nfunction responds(obj, sel) { try { return !!obj && !!obj.call(\"respondsToSelector:\", sel); } catch (e) { return false; } }\nfunction safe(obj, sel, ...args) {\n  if (!responds(obj, sel)) return null;\n  try { return obj.call(sel, ...args); } catch (e) { return null; }\n}\n\nfunction inControlCenter(view) {\n  let v = view;\n  for (let depth = 0; v && depth < 14; depth++) {\n    const name = className(v);\n    if (/ControlCenter|CCUI|ModularControl/i.test(name)) return true;\n    v = safe(v, \"superview\");\n  }\n  return false;\n}\n\nconst BACKDROPS = [\"MTMaterialView\", \"_UIBackdropView\", \"CCUIOverlayBackgroundView\", \"_MTBackdropView\"];\n\nfunction apply() {\n  let touched = 0;\n  for (const name of BACKDROPS) {\n    let found = [];\n    try { found = views(name) || []; } catch (e) { continue; }\n    for (const v of found) {\n      if (!inControlCenter(v)) continue;\n      // Only the full-screen backdrop, not the module tiles themselves.\n      const b = safe(v, \"bounds\");\n      const w = b && b[1] ? Number(b[1][0]) : 0;\n      const h = b && b[1] ? Number(b[1][1]) : 0;\n      if (w < 300 || h < 500) continue;\n      // Keep some alpha so the dark dimming layer remains, just much clearer.\n      safe(v, \"setAlpha:\", on ? 0.7 : 1);\n      touched++;\n    }\n  }\n  if (touched) log(\"ClearCC:\", touched, \"backdrop views\", on ? \"cleared\" : \"restored\");\n}\n\napply();\nafter(1, apply);\nevery(2, apply); // Control Center views are created lazily\nonSwitch(state => { on = state; apply(); log(\"ClearCC: switched\", on ? \"on\" : \"off\"); });\nlog(\"ClearCC: loaded on\", device.model, \"iOS\", device.system);\n",
+ "section": "Control Center",
+ "version": "1.0.2"
+}

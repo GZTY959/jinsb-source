@@ -30,7 +30,13 @@ function apply() {
     try { found = views(name) || []; } catch (e) { continue; }
     for (const v of found) {
       if (!inControlCenter(v)) continue;
-      safe(v, "setAlpha:", on ? 0 : 1);
+      // Only the full-screen backdrop, not the module tiles themselves.
+      const b = safe(v, "bounds");
+      const w = b && b[1] ? Number(b[1][0]) : 0;
+      const h = b && b[1] ? Number(b[1][1]) : 0;
+      if (w < 300 || h < 500) continue;
+      // Keep some alpha so the dark dimming layer remains, just much clearer.
+      safe(v, "setAlpha:", on ? 0.35 : 1);
       touched++;
     }
   }

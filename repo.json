@@ -5,22 +5,22 @@
   {
    "id": "com.tian.doubletaplock",
    "name": "DoubleTapLock 双击锁屏",
-   "version": "1.0.2",
+   "version": "1.0.3",
    "author": "田",
    "description": "双击主屏幕空白处或通知中心空白处锁屏；点图标、小组件、Dock、通知或编辑模式下不会触发。",
    "section": "Home Screen",
-   "file": "packages/com.tian.doubletaplock-1.0.2.json",
-   "sha256": "efbfcf3cb015ef0fca1d22bba73c308da5b355c251ac15803266b439ccc6de74"
+   "file": "packages/com.tian.doubletaplock-1.0.3.json",
+   "sha256": "e927d21754a4afeb6bc384b00d1a559eea80b6ded65112f1d601906d9e1e4710"
   },
   {
    "id": "com.tian.netfont",
    "name": "NetFont 网速字体",
-   "version": "1.1.0",
+   "version": "1.1.1",
    "author": "田",
    "description": "给内置 NetHUD 网速换字体：大小、粗细、颜色可调，颜色可跟随状态栏实时变色。需先打开内置 NetHUD。",
    "section": "Status Bar",
-   "file": "packages/com.tian.netfont-1.1.0.json",
-   "sha256": "477664e57dd9b6cc249dfb3c8d75ffe67555dd9af53711561b8b1cc3cfa0c1e9"
+   "file": "packages/com.tian.netfont-1.1.1.json",
+   "sha256": "33224ff2c245a7ecbfab584351dbe61cc7b26aaadd688f5c783dd9f3cb04eb04"
   }
  ]
 }

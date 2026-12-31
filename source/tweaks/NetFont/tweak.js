@@ -86,7 +86,7 @@ hook("UILabel", "setText:", (self, orig, text) => {
 
 apply();
 after(1, apply);
-every(2, apply);
+every(30, apply); // hooks handle updates; slow poll only as safety net
 onPrefs(apply);
 onSwitch(state => { on = state; apply(); log("NetFont: switched", on ? "on" : "off"); });
 log("NetFont: loaded on", device.model, "iOS", device.system);

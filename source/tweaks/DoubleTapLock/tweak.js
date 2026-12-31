@@ -198,6 +198,6 @@ function attachAll() {
 
 attachAll();
 after(1, attachAll);          // home screen may not be built yet when the tweak starts
-every(5, attachAll);          // new pages / displays / respring-less relayouts
+every(15, attachAll);          // new pages / displays / respring-less relayouts
 onSwitch(state => { on = state; attachAll(); log("DoubleTapLock: switched", on ? "on" : "off"); });
 log("DoubleTapLock: loaded on", device.model, "iOS", device.system);

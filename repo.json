@@ -21,6 +21,16 @@
    "section": "Status Bar",
    "file": "packages/com.tian.netfont-1.1.1.json",
    "sha256": "33224ff2c245a7ecbfab584351dbe61cc7b26aaadd688f5c783dd9f3cb04eb04"
+  },
+  {
+   "id": "com.tian.hidebar",
+   "name": "HideBar 隐藏小横条",
+   "version": "1.0.0",
+   "author": "田",
+   "description": "隐藏底部小横条（Home Indicator），关掉插件即恢复。",
+   "section": "Home Screen",
+   "file": "packages/com.tian.hidebar-1.0.0.json",
+   "sha256": "adc506e82a4c900b8127ab35204b0edc8e6f327432cf9fe3e53949dacef83afb"
   }
  ]
 }

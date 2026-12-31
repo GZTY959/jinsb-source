@@ -1,0 +1,15 @@
+{
+ "author": "田",
+ "description": "隐藏底部小横条（Home Indicator），关掉插件即恢复。",
+ "id": "com.tian.hidebar",
+ "name": "HideBar 隐藏小横条",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "开关在插件列表里，关掉后小横条恢复显示。"
+  }
+ ],
+ "script": "// HideBar - hide the home indicator (小横条). Alpha only, reversible.\nlet on = true;\nconst NAMES = [\"MTLumaDodgePillView\", \"SBHomeGrabberView\", \"SBHomeGrabberTongueView\", \"_UIHomeIndicatorView\"];\nfunction responds(o,s){try{return !!o&&!!o.call(\"respondsToSelector:\",s);}catch(e){return false;}}\nfunction apply(){\n  let n=0;\n  for(const name of NAMES){\n    let found=[]; try{found=views(name)||[];}catch(e){continue;}\n    for(const v of found){ if(responds(v,\"setAlpha:\")){ try{v.call(\"setAlpha:\", on?0:1); n++;}catch(e){} } }\n  }\n  if(n) log(\"HideBar:\", n, \"indicator views\", on?\"hidden\":\"restored\");\n}\napply(); after(1,apply); every(5,apply);\nonSwitch(s=>{on=s; apply(); log(\"HideBar: switched\", on?\"on\":\"off\");});\nlog(\"HideBar: loaded on\", device.model, \"iOS\", device.system);\n",
+ "section": "Home Screen",
+ "version": "1.0.0"
+}

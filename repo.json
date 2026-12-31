@@ -25,12 +25,12 @@
   {
    "id": "com.tian.hidebar",
    "name": "HideBar 隐藏小横条",
-   "version": "1.0.0",
+   "version": "1.0.1",
    "author": "田",
    "description": "隐藏底部小横条（Home Indicator），关掉插件即恢复。",
    "section": "Home Screen",
-   "file": "packages/com.tian.hidebar-1.0.0.json",
-   "sha256": "adc506e82a4c900b8127ab35204b0edc8e6f327432cf9fe3e53949dacef83afb"
+   "file": "packages/com.tian.hidebar-1.0.1.json",
+   "sha256": "4a8661a352c1b482b0ad94b3d714d5b11adfc465dbffb0e05b4d89bce9f8bb60"
   }
  ]
 }

@@ -1,0 +1,30 @@
+{
+ "author": "田",
+ "description": "给悬浮小窗加大四角圆角，并可让键盘外置全宽显示在小窗下方。",
+ "id": "com.tian.roundwindow",
+ "name": "RoundWindow 小窗圆角",
+ "prefs": [
+  {
+   "kind": "note",
+   "title": "打开悬浮小窗后生效，圆角半径可调，改完立即生效。"
+  },
+  {
+   "default": 36,
+   "key": "radius",
+   "kind": "slider",
+   "max": 60,
+   "min": 0,
+   "step": 2,
+   "title": "圆角半径"
+  },
+  {
+   "default": true,
+   "key": "kbout",
+   "kind": "switch",
+   "title": "键盘外置全宽"
+  }
+ ],
+ "script": "// RoundWindow - rounder corners for the floating app window (PullOver/2nd style).\n// Finds the large inset window view and sets its layer corner radius + clipping.\nlet on = true;\nfunction className(o){try{return o?String(o.class()):\"\";}catch(e){return \"\";}}\nfunction responds(o,s){try{return !!o&&!!o.call(\"respondsToSelector:\",s);}catch(e){return false;}}\nfunction safe(o,s,...a){if(!responds(o,s))return null;try{return o.call(s,...a);}catch(e){return null;}}\n\nfunction roundView(v, radius){\n  const layer = safe(v,\"layer\");\n  if(!layer) return false;\n  safe(layer,\"setCornerRadius:\", on?radius:0);\n  safe(layer,\"setMasksToBounds:\", on);\n  safe(v,\"setClipsToBounds:\", on);\n  return true;\n}\n\nfunction scan(view, depth, radius, hits){\n  if(!view || depth>3) return;\n  const f = safe(view,\"frame\");\n  if(f && f.length===4){\n    const x=+f[0], y=+f[1], w=+f[2], h=+f[3];\n    // Floating window: big, inset from screen edges, not full screen.\n    if(w>device.width*0.6 && w<device.width-8 && h>device.height*0.5 && x>4){\n      if(roundView(view, radius)) hits.push(className(view)+\" \"+Math.round(w)+\"x\"+Math.round(h)+\"@\"+Math.round(x)+\",\"+Math.round(y));\n    }\n  }\n  const subs = safe(view,\"subviews\") || [];\n  for(const s of subs) scan(s, depth+1, radius, hits);\n}\n\nfunction fixKeyboard(){\n  if(!on || !pref(\"kbout\")) return;\n  let wins=[]; try{wins=views(\"UIWindow\")||[];}catch(e){}\n  for(const w of wins){\n    const cn=className(w);\n    if(cn.indexOf(\"Keyboard\")<0 && cn.indexOf(\"TextEffects\")<0) continue;\n    const f=safe(w,\"frame\"); if(!f) continue;\n    const h=Math.min(+f[3]||340, 420);\n    if(Math.abs(+f[2]-device.width)>2 || Math.abs(+f[1]-(device.height-h))>2){\n      safe(w,\"setFrame:\",[0,device.height-h,device.width,h]);\n      log(\"RoundWindow: keyboard\", cn, \"-> full width h\", Math.round(h));\n    }\n  }\n}\nfunction apply(){\n  const radius = Number(pref(\"radius\")) || 36;\n  const hits=[];\n  let wins=[]; try{wins=views(\"UIWindow\")||[];}catch(e){}\n  for(const w of wins) scan(w,0,radius,hits);\n  log(\"RoundWindow: radius\", on?radius:0, \"windows\", wins.length, \"rounded\", hits.join(\" | \")||\"none\");\n}\napply(); after(2,apply); every(15,apply); every(3,fixKeyboard);\nonPrefs(apply);\nonSwitch(s=>{on=s; apply(); log(\"RoundWindow: switched\", on?\"on\":\"off\");});\nlog(\"RoundWindow: loaded on\", device.model, \"iOS\", device.system);\n",
+ "section": "Window",
+ "version": "1.1.0"
+}

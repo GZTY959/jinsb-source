@@ -21,6 +21,16 @@
    "section": "Status Bar",
    "file": "packages/com.tian.netfont-1.1.1.json",
    "sha256": "33224ff2c245a7ecbfab584351dbe61cc7b26aaadd688f5c783dd9f3cb04eb04"
+  },
+  {
+   "id": "com.tian.roundwindow",
+   "name": "RoundWindow 小窗圆角",
+   "version": "1.0.0",
+   "author": "田",
+   "description": "给悬浮小窗（PullOver/2nd 风格）加大四角圆角，半径可调。",
+   "section": "Window",
+   "file": "packages/com.tian.roundwindow-1.0.0.json",
+   "sha256": "f493f2d1bc0be99a0604d2e7407a921f4a4fe2bdcdf14b4558555c83623bc0ad"
   }
  ]
 }

@@ -28,20 +28,6 @@ function scan(view, depth, radius, hits){
   for(const s of subs) scan(s, depth+1, radius, hits);
 }
 
-function fixKeyboard(){
-  if(!on || !pref("kbout")) return;
-  let wins=[]; try{wins=views("UIWindow")||[];}catch(e){}
-  for(const w of wins){
-    const cn=className(w);
-    if(cn.indexOf("Keyboard")<0 && cn.indexOf("TextEffects")<0) continue;
-    const f=safe(w,"frame"); if(!f) continue;
-    const h=Math.min(+f[3]||340, 420);
-    if(Math.abs(+f[2]-device.width)>2 || Math.abs(+f[1]-(device.height-h))>2){
-      safe(w,"setFrame:",[0,device.height-h,device.width,h]);
-      log("RoundWindow: keyboard", cn, "-> full width h", Math.round(h));
-    }
-  }
-}
 function apply(){
   const radius = Number(pref("radius")) || 36;
   const hits=[];
@@ -49,7 +35,7 @@ function apply(){
   for(const w of wins) scan(w,0,radius,hits);
   log("RoundWindow: radius", on?radius:0, "windows", wins.length, "rounded", hits.join(" | ")||"none");
 }
-apply(); after(2,apply); every(15,apply); every(3,fixKeyboard);
+apply(); after(2,apply); every(15,apply);
 onPrefs(apply);
 onSwitch(s=>{on=s; apply(); log("RoundWindow: switched", on?"on":"off");});
 log("RoundWindow: loaded on", device.model, "iOS", device.system);

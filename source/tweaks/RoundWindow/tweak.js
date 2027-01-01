@@ -68,7 +68,7 @@ function apply(){
   for(const w of wins) scan(w,0,radius,hits);
   log("RoundWindow: radius", on?radius:0, "windows", wins.length, "rounded", hits.join(" | ")||"none");
 }
-apply(); after(2,apply); every(15,apply); every(3,applyStyle);
-onPrefs(()=>{lastStyle=-1;apply();applyStyle();});
+apply(); after(2,apply); every(15,apply);
+onPrefs(apply);
 onSwitch(s=>{on=s; apply(); log("RoundWindow: switched", on?"on":"off");});
 log("RoundWindow: loaded on", device.model, "iOS", device.system);

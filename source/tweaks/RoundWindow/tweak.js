@@ -28,6 +28,39 @@ function scan(view, depth, radius, hits){
   for(const s of subs) scan(s, depth+1, radius, hits);
 }
 
+let lastStyle=-1;
+function systemStyle(){
+  let wins=[]; try{wins=views("UIWindow")||[];}catch(e){}
+  for(const w of wins){
+    const f=safe(w,"frame");
+    if(f && +f[2]>=device.width-2 && +f[3]>=device.height-2){
+      const tc=safe(w,"traitCollection");
+      const st=tc?safe(tc,"userInterfaceStyle"):null;
+      if(st===1||st===2) return st;
+    }
+  }
+  return 0;
+}
+function applyStyle(){
+  if(!on || !pref("darkfollow")) return;
+  const st=systemStyle();
+  if(!st || st===lastStyle) return;
+  lastStyle=st;
+  let wins=[]; try{wins=views("UIWindow")||[];}catch(e){}
+  const hits=[];
+  for(const w of wins){
+    const walk=(v,d)=>{
+      if(!v||d>3)return;
+      const f=safe(v,"frame");
+      if(f && +f[2]>device.width*0.6 && +f[2]<device.width-8 && +f[3]>device.height*0.5 && +f[0]>4){
+        if(responds(v,"setOverrideUserInterfaceStyle:")){safe(v,"setOverrideUserInterfaceStyle:",st);hits.push(className(v));}
+      }
+      for(const sub of (safe(v,"subviews")||[])) walk(sub,d+1);
+    };
+    walk(w,0);
+  }
+  log("RoundWindow: style", st===2?"dark":"light", "applied", hits.join(" | ")||"none");
+}
 function apply(){
   const radius = Number(pref("radius")) || 36;
   const hits=[];
@@ -35,7 +68,7 @@ function apply(){
   for(const w of wins) scan(w,0,radius,hits);
   log("RoundWindow: radius", on?radius:0, "windows", wins.length, "rounded", hits.join(" | ")||"none");
 }
-apply(); after(2,apply); every(15,apply);
-onPrefs(apply);
+apply(); after(2,apply); every(15,apply); every(3,applyStyle);
+onPrefs(()=>{lastStyle=-1;apply();applyStyle();});
 onSwitch(s=>{on=s; apply(); log("RoundWindow: switched", on?"on":"off");});
 log("RoundWindow: loaded on", device.model, "iOS", device.system);

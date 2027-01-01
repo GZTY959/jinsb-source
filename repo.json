@@ -25,12 +25,12 @@
   {
    "id": "com.tian.roundwindow",
    "name": "RoundWindow 小窗圆角",
-   "version": "1.1.1",
+   "version": "1.2.0",
    "author": "田",
-   "description": "给悬浮小窗（PullOver/2nd 风格）加大四角圆角，半径可调。",
+   "description": "悬浮小窗增强：加大四角圆角，并跟随系统深浅色实时刷新。",
    "section": "Window",
-   "file": "packages/com.tian.roundwindow-1.1.1.json",
-   "sha256": "26bddc4f70a4ec9fe24965c8d3c8c9ddc404cf0ecdc9a60cf70769f8b9f4d44f"
+   "file": "packages/com.tian.roundwindow-1.2.0.json",
+   "sha256": "a803be54d9e13b8c302dc0cb865a69489189970d2efd45f1cb7ed598d4bce676"
   }
  ]
 }
